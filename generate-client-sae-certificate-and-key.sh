@@ -55,8 +55,10 @@ openssl req \
 # Generate client certificate configuration
 cat > ${client_name}.cert.conf <<EOF
 authorityKeyIdentifier=keyid,issuer
+subjectKeyIdentifier=hash
 basicConstraints=CA:FALSE
 keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
+extendedKeyUsage = clientAuth
 subjectAltName = @alt_names
 [alt_names]
 DNS.1 = ${client_name}
