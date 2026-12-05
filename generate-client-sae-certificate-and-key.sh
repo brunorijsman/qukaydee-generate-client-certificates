@@ -17,9 +17,12 @@ if [[ ! -f client-root-ca.key ]]; then
     exit 1
 fi
 
-# Generate client private key
-openssl genrsa \
-    -out ${client_name}.key 2048 \
+# Generate client private key, in PKCS#8 format ("BEGIN PRIVATE KEY"), which some clients need.
+# (openssl genrsa writes PKCS#1 format with OpenSSL 1.x.)
+openssl genpkey \
+    -algorithm RSA \
+    -pkeyopt rsa_keygen_bits:2048 \
+    -out ${client_name}.key \
     >/dev/null \
     2>/dev/null
 

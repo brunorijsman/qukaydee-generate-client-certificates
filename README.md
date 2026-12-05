@@ -117,6 +117,11 @@ None of these three files is uploaded to QuKayDee;
 instead they are used when the client invokes an ETSI QKD API
 (see `curl` example below).
 
+The client CA certificate is valid for 10 years, and the SAE certificates are valid for 1 year.
+When an SAE certificate expires, run `generate-client-sae-certificate-and-key.sh` again to
+generate a new one; you don't need to upload a new client CA certificate.
+The SAE private key is in PKCS#8 format (`BEGIN PRIVATE KEY`), which some clients need.
+
 # Generating server certificates and keys
 
 So far, we have described how to generate the client certificates and client keys that the SAE uses
